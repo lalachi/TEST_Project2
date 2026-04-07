@@ -1,0 +1,14 @@
+[Unit]
+Description=Pool Drowning Detection
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/drowning_detector
+ExecStart=/usr/bin/python3 -m drowning_detector.run --config /opt/drowning_detector/config.yaml
+Restart=always
+RestartSec=5
+User=drowning
+
+[Install]
+WantedBy=multi-user.target

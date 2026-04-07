@@ -1,0 +1,40 @@
+cameras:
+  - id: cam0
+    source: "rtsp://127.0.0.1:8554/cam0"
+    fov_deg: 135
+    resolution: [1920, 1080]
+    infer_size: [640, 480]
+    fps: 15
+    waterline_roi: [[0, 540], [1920, 540]]
+
+model:
+  pose_engine: models/yolov11n-pose.engine
+  conf_thres: 0.35
+  iou_thres: 0.5
+
+features:
+  immobility_seconds: 20
+  vertical_angle_deg: 60
+  head_submerged_seconds: 10
+  distress_freq_hz: [1.0, 3.0]
+  static_bottom_seconds: 8
+  weights: [0.30, 0.20, 0.30, 0.20]
+
+alert:
+  prealarm_threshold: 0.55
+  emergency_threshold: 0.80
+  multi_view_required: 2
+
+mqtt:
+  broker: 127.0.0.1
+  port: 1883
+  topic_prefix: pool
+
+gpio:
+  yellow_pin: 17
+  red_pin: 27
+  buzzer_pin: 22
+
+backend:
+  url: http://127.0.0.1:8000
+  fcm_key_path: /etc/drowning/fcm.json
