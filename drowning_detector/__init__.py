@@ -1,0 +1,1 @@
+"""Pool drowning detection system."""
